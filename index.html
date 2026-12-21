@@ -4,871 +4,782 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d1b">
-<title>رضا عدالت‌محب | توسعه‌دهنده و خالق پروژه‌های دیجیتال</title>
-<meta name="description" content="وب‌سایت شخصی رضا عدالت‌محب؛ دنیای برنامه‌نویسی، هوش مصنوعی و پروژه‌های دیجیتال.">
-
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f5f8ff">
+<title>RubiX | مستندات رسمی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
-    --bg:#080d1b;
-    --bg2:#0d1427;
-    --card:#111b31;
-    --card2:#15213a;
-    --text:#f4f7ff;
-    --muted:#9aa8c2;
-    --blue:#5c80ff;
-    --cyan:#21d4d9;
-    --purple:#9a70ff;
-    --border:rgba(255,255,255,.09);
+    --bg:#f5f8ff;
+    --surface:#ffffff;
+    --text:#17233c;
+    --muted:#75819a;
+    --primary:#5865e8;
+    --cyan:#19b9c9;
+    --purple:#9271ee;
+    --border:#e8edf7;
+    --code:#172238;
+    --shadow:0 10px 35px rgba(45,70,130,.07);
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:100px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
 body{
     font-family:'Vazirmatn',sans-serif;
     background:var(--bg);
     color:var(--text);
     line-height:1.9;
-    overflow-x:hidden;
 }
 a{text-decoration:none;color:inherit}
-button{font-family:inherit}
-.container{width:min(1160px,91%);margin:auto}
+button,input{font-family:inherit}
 
-/* HEADER */
-header{
-    height:78px;
-    position:fixed;
-    top:0;left:0;right:0;
-    z-index:100;
-    background:rgba(8,13,27,.82);
-    backdrop-filter:blur(18px);
+.topbar{
+    height:75px;
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(16px);
     border-bottom:1px solid var(--border);
-}
-.nav{
-    height:100%;
+    position:fixed;
+    top:0;right:0;left:0;
+    z-index:100;
     display:flex;
     align-items:center;
     justify-content:space-between;
+    padding:0 5%;
 }
-.brand{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    font-size:19px;
-    font-weight:900;
-}
-.brand-logo{
-    width:43px;height:43px;
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:21px}
+.logo{
+    width:43px;height:43px;border-radius:14px;
     display:grid;place-items:center;
-    border-radius:14px;
-    background:linear-gradient(135deg,var(--blue),var(--cyan));
-    color:white;
-    font-size:21px;
-    box-shadow:0 5px 25px #5c80ff55;
+    color:white;font-size:23px;font-weight:800;
+    background:linear-gradient(135deg,var(--primary),var(--cyan),var(--purple));
+    box-shadow:0 6px 18px #5865e844;
 }
-.brand small{
-    display:block;
-    font-size:9px;
-    color:var(--muted);
-    font-weight:500;
-    letter-spacing:1px;
-}
-.nav-links{
-    display:flex;
-    align-items:center;
-    gap:27px;
-}
-.nav-links a{
-    color:#aab6ce;
-    font-size:12px;
-    transition:.25s;
-}
-.nav-links a:hover{color:var(--cyan)}
-.nav-cta{
-    background:linear-gradient(120deg,var(--blue),var(--purple));
-    color:white!important;
-    padding:9px 18px;
-    border-radius:10px;
+.brand small{display:block;font-size:10px;color:var(--muted);font-weight:500;line-height:1.3}
+.top-links{display:flex;align-items:center;gap:25px;font-size:13px;color:var(--muted)}
+.top-links a:hover{color:var(--primary)}
+.version{
+    background:#edf0ff;color:var(--primary);
+    padding:5px 13px;border-radius:30px;font-size:11px;font-weight:700;
 }
 .menu-btn{
-    display:none;
-    background:var(--card);
-    border:1px solid var(--border);
-    color:white;
-    border-radius:10px;
-    padding:8px 12px;
-    font-size:20px;
+    display:none;border:0;background:#f0f3ff;
+    border-radius:11px;padding:9px 12px;font-size:20px;
 }
-
-/* HERO */
+.layout{display:flex;max-width:1450px;margin:auto;padding-top:75px}
+.sidebar{
+    width:270px;flex-shrink:0;
+    height:calc(100vh - 75px);
+    position:sticky;top:75px;
+    overflow-y:auto;padding:28px 20px;
+    border-left:1px solid var(--border);
+    background:var(--bg);
+}
+.search{position:relative;margin-bottom:28px}
+.search input{
+    width:100%;border:1px solid var(--border);
+    background:white;border-radius:12px;
+    padding:12px 38px 12px 12px;
+    outline:none;font-size:12px;color:var(--text);
+}
+.search input:focus{border-color:var(--primary)}
+.search span{position:absolute;right:12px;top:8px;color:var(--muted)}
+.nav-title{
+    font-size:11px;font-weight:800;color:#9aa5ba;
+    margin:22px 10px 9px;
+}
+.nav-link{
+    display:block;padding:9px 13px;border-radius:10px;
+    font-size:12px;color:#68758e;margin:3px 0;
+    transition:.2s;
+}
+.nav-link:hover,.nav-link.active{
+    background:#e9edff;color:var(--primary);font-weight:700;
+}
+.content{width:100%;max-width:1000px;padding:42px 55px 100px}
 .hero{
-    padding:165px 0 95px;
-    position:relative;
-    overflow:hidden;
+    position:relative;overflow:hidden;
+    background:linear-gradient(120deg,#5865e8,#6679ec 48%,#21baca);
+    border-radius:25px;padding:48px 45px;color:white;
+    box-shadow:0 18px 40px #5865e82b;
+    margin-bottom:35px;
 }
-.hero:before{
-    content:"";
-    position:absolute;
-    width:500px;height:500px;
-    background:#536dff;
-    filter:blur(180px);
-    opacity:.17;
-    top:-200px;right:-150px;
-    pointer-events:none;
+.hero:before,.hero:after{
+    content:"";position:absolute;border:1px solid #ffffff25;
+    border-radius:50%;width:260px;height:260px;
 }
-.hero:after{
-    content:"";
-    position:absolute;
-    width:400px;height:400px;
-    background:#16c6d0;
-    filter:blur(180px);
-    opacity:.12;
-    bottom:-200px;left:-100px;
-    pointer-events:none;
+.hero:before{left:-90px;top:-130px}
+.hero:after{left:100px;bottom:-220px;width:350px;height:350px}
+.hero-content{position:relative;z-index:2}
+.hero-tag{
+    display:inline-block;background:#ffffff25;
+    border:1px solid #ffffff40;padding:5px 13px;
+    border-radius:30px;font-size:11px;margin-bottom:17px;
 }
-.hero-grid{
-    position:relative;
-    z-index:2;
-    display:grid;
-    grid-template-columns:1.2fr .8fr;
-    align-items:center;
-    gap:60px;
+.hero h1{font-size:35px;font-weight:800;line-height:1.5;margin-bottom:12px}
+.hero p{font-size:14px;color:#eef3ff;max-width:570px}
+.hero-actions{display:flex;gap:12px;margin-top:25px;flex-wrap:wrap}
+.hero-btn{
+    display:inline-block;padding:10px 19px;border-radius:11px;
+    background:white;color:var(--primary);font-size:12px;font-weight:800;
+    border:0;cursor:pointer;transition:.2s;
 }
-.tag{
-    display:inline-flex;
-    align-items:center;
-    gap:9px;
-    color:#8be7e8;
-    background:#1ad0d91a;
-    border:1px solid #21d4d933;
-    border-radius:30px;
-    padding:6px 14px;
-    font-size:11px;
-    margin-bottom:22px;
+.hero-btn:hover{transform:translateY(-2px)}
+.hero-btn.secondary{background:#ffffff20;color:white;border:1px solid #ffffff50}
+.stats{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:15px;margin-bottom:45px;
 }
-.dot{
-    width:7px;height:7px;
-    border-radius:50%;
-    background:var(--cyan);
-    box-shadow:0 0 12px var(--cyan);
+.stat{
+    background:white;border:1px solid var(--border);
+    padding:19px;border-radius:16px;box-shadow:var(--shadow);
 }
-.hero h1{
-    font-size:clamp(32px,5vw,57px);
-    line-height:1.55;
-    font-weight:900;
-    margin-bottom:18px;
+.stat strong{display:block;font-size:23px;color:var(--primary)}
+.stat span{font-size:11px;color:var(--muted)}
+.section{margin:48px 0;scroll-margin-top:100px}
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:19px}
+.section-icon{
+    width:42px;height:42px;display:grid;place-items:center;
+    border-radius:13px;background:#edf0ff;color:var(--primary);font-size:20px;
 }
-.gradient-text{
-    background:linear-gradient(90deg,#6d9cff,#26d9dc,#a88aff);
-    -webkit-background-clip:text;
-    color:transparent;
+.section h2{font-size:21px;font-weight:800}
+.section-desc{font-size:13px;color:var(--muted);margin:0 0 20px}
+.info-card{
+    background:white;border:1px solid var(--border);
+    border-radius:17px;padding:22px;margin:17px 0;
+    box-shadow:var(--shadow);
 }
-.hero p{
-    color:var(--muted);
-    font-size:14px;
-    max-width:580px;
-    line-height:2.3;
+.info-card h3{font-size:15px;margin-bottom:9px}
+.info-card p,.info-card li{font-size:13px;color:#65728b}
+.info-card ul{padding-right:20px}
+.codebox{
+    background:var(--code);border-radius:15px;
+    overflow:hidden;margin:17px 0;
+    direction:ltr;text-align:left;
+    box-shadow:0 10px 25px #17223815;
 }
-.hero-actions{
-    display:flex;
-    gap:13px;
-    flex-wrap:wrap;
-    margin-top:30px;
+.code-head{
+    display:flex;align-items:center;justify-content:space-between;
+    background:#202e46;padding:10px 15px;
+    color:#aab8d2;font-size:11px;
 }
-.btn{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:9px;
-    padding:12px 21px;
-    border-radius:11px;
-    font-size:12px;
-    font-weight:700;
-    transition:.25s;
-    cursor:pointer;
+.copy{
+    border:1px solid #ffffff20;background:#ffffff10;
+    color:white;padding:5px 12px;border-radius:7px;
+    font-size:10px;cursor:pointer;
 }
-.btn:hover{transform:translateY(-3px)}
-.btn-primary{
-    color:white;
-    background:linear-gradient(120deg,var(--blue),var(--purple));
-    box-shadow:0 8px 25px #657bff35;
+.copy:hover{background:#ffffff25}
+pre{
+    padding:20px;overflow-x:auto;color:#e5edff;
+    font-family:Consolas,monospace;font-size:12px;
+    line-height:2.1;white-space:pre;
 }
-.btn-outline{
-    color:#d8e1f5;
-    border:1px solid var(--border);
-    background:#ffffff08;
+.kw{color:#c792ea}.str{color:#c3e88d}
+.fn{color:#82aaff}.cm{color:#73839f}
+.num{color:#f78c6c}
+.inline-code{
+    direction:ltr;display:inline-block;
+    background:#edf0ff;color:#5865e8;
+    border-radius:6px;padding:1px 7px;font-size:12px;
 }
-
-/* HERO VISUAL */
-.visual{
-    position:relative;
-    display:grid;
-    place-items:center;
-    min-height:350px;
+.method-table{
+    width:100%;border-collapse:collapse;
+    background:white;border-radius:15px;overflow:hidden;
+    font-size:12px;border:1px solid var(--border);
 }
-.visual-circle{
-    width:280px;height:280px;
-    border-radius:50%;
-    background:linear-gradient(145deg,#192b50,#111a30);
-    border:1px solid #ffffff16;
-    display:grid;place-items:center;
-    position:relative;
-    box-shadow:0 0 90px #5c80ff20,inset 0 0 50px #5c80ff12;
+.method-table th{
+    background:#eef1ff;color:var(--primary);
+    text-align:right;padding:13px;
 }
-.visual-circle:before{
-    content:"";
-    position:absolute;
-    inset:-20px;
-    border:1px solid #6d8cff30;
-    border-radius:50%;
-    border-top-color:var(--cyan);
-    animation:rotate 12s linear infinite;
+.method-table td{
+    padding:12px 13px;border-top:1px solid var(--border);
+    color:#63718a;
 }
-.visual-circle:after{
-    content:"";
-    position:absolute;
-    inset:-42px;
-    border:1px dashed #ffffff20;
-    border-radius:50%;
-    animation:rotate 25s linear infinite reverse;
+.method-table code{color:#5865e8;direction:ltr;display:inline-block}
+.note{
+    background:#effbfc;border-right:4px solid var(--cyan);
+    padding:15px 18px;border-radius:10px;
+    color:#387d88;font-size:12px;margin:17px 0;
 }
-.visual-symbol{
-    font-size:100px;
-    font-weight:900;
-    background:linear-gradient(135deg,#83a6ff,#24d6d9,#b58aff);
-    -webkit-background-clip:text;
-    color:transparent;
-    text-shadow:0 0 55px #5c80ff35;
-}
-.float-card{
-    position:absolute;
-    background:#14213b;
-    border:1px solid #ffffff18;
-    border-radius:13px;
-    padding:11px 15px;
-    font-size:11px;
-    color:#dce6ff;
-    box-shadow:0 12px 30px #0005;
-}
-.float-card.one{top:20px;right:0}
-.float-card.two{bottom:30px;left:0}
-.float-card.three{bottom:0;right:15%}
-@keyframes rotate{to{transform:rotate(360deg)}}
-
-/* GENERAL */
-.section{padding:85px 0}
-.section-heading{text-align:center;margin-bottom:43px}
-.section-label{
-    color:var(--cyan);
-    font-size:11px;
-    font-weight:700;
-    letter-spacing:1px;
-}
-.section-heading h2{
-    font-size:29px;
-    font-weight:900;
-    margin:10px 0;
-}
-.section-heading p{
-    color:var(--muted);
-    font-size:12px;
-    max-width:570px;
-    margin:auto;
-}
-.divider{
-    width:55px;height:3px;
-    background:linear-gradient(90deg,var(--blue),var(--cyan));
-    margin:16px auto 0;
-    border-radius:10px;
-}
-
-/* FEATURES */
-.features{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:17px;
+.cards{
+    display:grid;grid-template-columns:repeat(2,1fr);
+    gap:15px;margin-top:18px;
 }
 .feature{
-    background:linear-gradient(145deg,#121e35,#0f182b);
-    border:1px solid var(--border);
-    border-radius:17px;
-    padding:25px;
-    transition:.3s;
+    background:white;border:1px solid var(--border);
+    border-radius:16px;padding:19px;transition:.2s;
 }
-.feature:hover{
-    transform:translateY(-6px);
-    border-color:#657bff66;
-    box-shadow:0 15px 40px #0003;
-}
-.feature-icon{
-    width:48px;height:48px;
-    display:grid;place-items:center;
-    border-radius:14px;
-    background:#637eff1b;
-    color:#8ca4ff;
-    font-size:23px;
-    margin-bottom:18px;
-}
-.feature h3{font-size:15px;margin-bottom:9px}
-.feature p{font-size:11px;color:var(--muted);line-height:2.2}
-
-/* PROJECTS */
-.projects{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:18px;
-}
-.project{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:18px;
-    overflow:hidden;
-    transition:.3s;
-}
-.project:hover{
-    transform:translateY(-5px);
-    border-color:#7189ff66;
-}
-.project-cover{
-    height:155px;
-    display:grid;
-    place-items:center;
-    font-size:50px;
-    position:relative;
-    overflow:hidden;
-}
-.cover-blue{background:linear-gradient(130deg,#192b60,#236c93)}
-.cover-purple{background:linear-gradient(130deg,#35235e,#674a9c)}
-.cover-cyan{background:linear-gradient(130deg,#12465a,#167b82)}
-.cover-dark{background:linear-gradient(130deg,#18233d,#29395c)}
-.project-cover:after{
-    content:"";
-    position:absolute;
-    width:180px;height:180px;
-    border:1px solid #ffffff20;
-    border-radius:50%;
-    right:-50px;top:-90px;
-}
-.project-body{padding:22px}
-.project-type{
-    color:var(--cyan);
-    font-size:10px;
-    font-weight:700;
-}
-.project h3{font-size:17px;margin:7px 0}
-.project p{font-size:11px;color:var(--muted);line-height:2.2}
-.project-link{
-    display:inline-block;
-    margin-top:15px;
-    color:#91a9ff;
-    font-size:11px;
-}
-.project-link:hover{color:var(--cyan)}
-
-/* ABOUT */
-.about-wrap{
-    display:grid;
-    grid-template-columns:.8fr 1.2fr;
-    gap:45px;
-    align-items:center;
-}
-.about-box{
-    background:linear-gradient(145deg,#17284a,#101a30);
-    border:1px solid #ffffff12;
-    border-radius:22px;
-    min-height:280px;
-    display:grid;
-    place-items:center;
-    position:relative;
-    overflow:hidden;
-}
-.about-letter{
-    font-size:125px;
-    font-weight:900;
-    color:#ffffff10;
-}
-.about-badge{
-    position:absolute;
-    background:linear-gradient(120deg,var(--blue),var(--cyan));
-    padding:10px 18px;
-    border-radius:11px;
-    font-size:12px;
-    font-weight:800;
-}
-.about-content h3{font-size:22px;margin-bottom:13px}
-.about-content p{
-    font-size:13px;
-    color:var(--muted);
-    line-height:2.5;
-    margin-bottom:13px;
-}
-.about-points{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:11px;
-    margin-top:22px;
-}
-.about-point{
-    background:#ffffff07;
-    border:1px solid var(--border);
-    padding:12px;
-    border-radius:11px;
-    font-size:11px;
-}
-.about-point span{color:var(--cyan);margin-left:6px}
-
-/* TIMELINE */
-.timeline{
-    max-width:720px;
-    margin:auto;
-    border-right:2px solid #5b7cff44;
-    padding-right:27px;
-}
-.timeline-item{position:relative;margin-bottom:25px}
-.timeline-item:before{
-    content:"";
-    position:absolute;
-    right:-34px;top:8px;
-    width:12px;height:12px;
-    background:var(--cyan);
-    border:3px solid var(--bg);
-    border-radius:50%;
-    box-shadow:0 0 15px #21d4d9;
-}
-.timeline-item h3{font-size:14px;margin-bottom:5px}
-.timeline-item p{font-size:11px;color:var(--muted)}
+.feature:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.feature .emoji{font-size:23px}
+.feature h3{font-size:14px;margin:8px 0 4px}
+.feature p{font-size:11px;color:var(--muted)}
 
 /* CONTACT */
-.contact{
-    background:
-    radial-gradient(ellipse at 15% 20%,#5b78ff20,transparent 45%),
-    linear-gradient(135deg,#131f3a,#10172b);
-    border:1px solid var(--border);
-    border-radius:23px;
-    padding:45px 25px;
+.contact-card{
+    position:relative;overflow:hidden;
     text-align:center;
+    padding:35px 25px;
+    background:linear-gradient(135deg,#ffffff,#f0f4ff);
+    border:1px solid #e0e8ff;
+    border-radius:20px;
+    box-shadow:var(--shadow);
 }
-.contact h2{font-size:25px;margin-bottom:12px}
-.contact p{
-    color:var(--muted);
-    font-size:12px;
-    max-width:550px;
-    margin:0 auto 23px;
+.contact-icon{
+    width:65px;height:65px;
+    display:grid;place-items:center;
+    margin:0 auto 15px;
+    border-radius:20px;
+    background:linear-gradient(135deg,#5865e8,#19b9c9);
+    color:white;font-size:29px;
+    box-shadow:0 8px 20px #5865e833;
 }
-.contact-actions{
-    display:flex;
-    justify-content:center;
-    gap:12px;
-    flex-wrap:wrap;
+.contact-card h3{font-size:19px;margin-bottom:8px}
+.contact-card p{
+    font-size:12px;color:var(--muted);
+    max-width:520px;margin:0 auto 20px;
 }
-.contact-note{
-    color:#7889a9;
-    font-size:10px;
-    margin-top:20px;
+.contact-btn{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:12px 22px;border-radius:12px;
+    color:white;font-size:12px;font-weight:800;
+    background:linear-gradient(120deg,#5865e8,#19b9c9);
+    box-shadow:0 8px 20px #5865e833;
+    transition:.2s;
+}
+.contact-btn:hover{transform:translateY(-3px);box-shadow:0 12px 25px #5865e844}
+.contact-username{
+    margin-top:14px;font-size:11px;
+    direction:ltr;color:#75819a;
 }
 
-/* FOOTER */
-footer{
+.footer{
     border-top:1px solid var(--border);
-    padding:28px 0;
-    margin-top:75px;
+    padding:28px 0;margin-top:65px;
+    display:flex;justify-content:space-between;
+    color:var(--muted);font-size:11px;
 }
-.footer-content{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:15px;
-    color:var(--muted);
-    font-size:10px;
-}
-.footer-content strong{color:#8ea4ff}
-.back-top{
-    position:fixed;
-    bottom:22px;left:22px;
-    width:42px;height:42px;
-    border-radius:12px;
-    background:linear-gradient(135deg,var(--blue),var(--purple));
-    color:white;
-    border:0;
-    font-size:18px;
-    cursor:pointer;
-    opacity:0;
-    pointer-events:none;
-    transition:.3s;
-}
-.back-top.show{opacity:1;pointer-events:auto}
+.footer strong{color:var(--primary)}
+.empty{display:none;text-align:center;padding:30px;color:var(--muted);font-size:13px}
 
-@media(max-width:850px){
-    .nav-links{
-        display:none;
-        position:absolute;
-        top:78px;right:0;left:0;
-        padding:20px 5%;
-        background:#0d1427;
-        border-bottom:1px solid var(--border);
-        flex-direction:column;
-        align-items:stretch;
-        gap:13px;
+@media(max-width:900px){
+    .sidebar{
+        position:fixed;right:-290px;top:75px;z-index:90;
+        transition:.25s;box-shadow:var(--shadow);
     }
-    .nav-links.open{display:flex}
+    .sidebar.open{right:0}
     .menu-btn{display:block}
-    .hero-grid{grid-template-columns:1fr;text-align:center}
-    .hero p{margin:auto}
-    .hero-actions{justify-content:center}
-    .visual{min-height:300px}
-    .features{grid-template-columns:repeat(2,1fr)}
-    .about-wrap{grid-template-columns:1fr}
-    .about-box{min-height:230px}
+    .content{padding:30px 22px 80px}
+    .top-links{display:none}
 }
-@media(max-width:580px){
-    .hero{padding:135px 0 65px}
-    .hero h1{font-size:34px}
-    .section{padding:65px 0}
-    .section-heading h2{font-size:24px}
-    .features,.projects{grid-template-columns:1fr}
-    .visual-circle{width:220px;height:220px}
-    .visual-symbol{font-size:80px}
-    .float-card{font-size:9px}
-    .about-points{grid-template-columns:1fr}
-    .footer-content{flex-direction:column;text-align:center}
+@media(max-width:600px){
+    .hero{padding:32px 24px}
+    .hero h1{font-size:27px}
+    .stats{gap:8px}
+    .stat{padding:13px}
+    .stat strong{font-size:18px}
+    .stat span{font-size:9px}
+    .cards{grid-template-columns:1fr}
+    .section h2{font-size:18px}
+    .footer{gap:10px;flex-direction:column}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-<div class="container nav">
-    <a href="#home" class="brand">
-        <div class="brand-logo">R</div>
-        <div>
-            REZA
-            <small>DIGITAL WORLD</small>
-        </div>
+<header class="topbar">
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <a class="brand" href="#">
+        <div class="logo">R</div>
+        <div>RubiX<small>PYTHON BOT LIBRARY</small></div>
     </a>
 
-    <nav class="nav-links" id="navLinks">
-        <a href="#home">صفحه اصلی</a>
-        <a href="#fields">حوزه فعالیت</a>
-        <a href="#projects">پروژه‌ها</a>
-        <a href="#about">درباره من</a>
-        <a href="#journey">مسیر من</a>
-        <a href="#contact" class="nav-cta">ارتباط با من ↗</a>
+    <nav class="top-links">
+        <a href="#install">نصب کتابخانه</a>
+        <a href="#start">شروع سریع</a>
+        <a href="#methods">متدها</a>
+        <a href="#examples">نمونه کدها</a>
+        <a href="#contact">ارتباط با ما</a>
+        <span class="version">نسخه 0.1.2</span>
     </nav>
-
-    <button class="menu-btn" onclick="toggleMenu()">☰</button>
-</div>
 </header>
 
-<main>
+<div class="layout">
 
-<!-- HERO -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="search">
+        <span>⌕</span>
+        <input id="searchInput" type="text" placeholder="جستجو در مستندات...">
+    </div>
+
+    <div class="nav-title">شروع کار</div>
+    <a class="nav-link active" href="#home">معرفی RubiX</a>
+    <a class="nav-link" href="#install">نصب کتابخانه</a>
+    <a class="nav-link" href="#start">اولین ربات</a>
+
+    <div class="nav-title">آموزش‌ها</div>
+    <a class="nav-link" href="#handlers">مدیریت پیام‌ها</a>
+    <a class="nav-link" href="#commands">دستورها</a>
+    <a class="nav-link" href="#buttons">دکمه‌ها</a>
+    <a class="nav-link" href="#reply">پاسخ به پیام</a>
+
+    <div class="nav-title">متدها</div>
+    <a class="nav-link" href="#send">ارسال پیام</a>
+    <a class="nav-link" href="#edit">ویرایش پیام</a>
+    <a class="nav-link" href="#delete">حذف پیام</a>
+    <a class="nav-link" href="#format">قالب‌بندی متن</a>
+    <a class="nav-link" href="#userinfo">اطلاعات کاربر</a>
+
+    <div class="nav-title">بخش‌های تکمیلی</div>
+    <a class="nav-link" href="#examples">نمونه پروژه</a>
+    <a class="nav-link" href="#api">مرجع متدها</a>
+
+    <div class="nav-title">ارتباط با ما</div>
+    <a class="nav-link" href="#contact">💬 در ارتباط باشیم</a>
+
+</aside>
+
+<main class="content">
+
 <section class="hero" id="home">
-<div class="container hero-grid">
-
-    <div>
-        <div class="tag"><span class="dot"></span> دنیای برنامه‌نویسی و خلاقیت دیجیتال</div>
-
-        <h1>
-            سلام، من <span class="gradient-text">رضا عدالت‌محب</span> هستم.
-            <br>
-            به دنیای من خوش آمدید!
-        </h1>
-
+    <div class="hero-content">
+        <span class="hero-tag">مستندات کتابخانه پایتون</span>
+        <h1>با RubiX ربات روبیکا بساز!</h1>
         <p>
-            علاقه‌مند به ساختن ایده‌های جدید، برنامه‌نویسی،
-            توسعه ربات‌ها و خلق تجربه‌های دیجیتال.
-            اینجا جایی است که ایده‌ها به پروژه تبدیل می‌شوند.
+            RubiX یک کتابخانه پایتون برای ساخت ربات‌های روبیکا است.
+            با رابط ساده و متدهای کاربردی، ایده‌های خود را به ربات تبدیل کنید.
         </p>
-
         <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">مشاهده پروژه‌ها <span>↗</span></a>
-            <a href="#about" class="btn btn-outline">بیشتر درباره من</a>
+            <a class="hero-btn" href="#install">شروع آموزش</a>
+            <a class="hero-btn secondary" href="#examples">مشاهده نمونه کدها</a>
         </div>
     </div>
-
-    <div class="visual">
-        <div class="visual-circle">
-            <div class="visual-symbol">R</div>
-        </div>
-        <div class="float-card one">✦ Creative Mind</div>
-        <div class="float-card two">⌨️ Programming</div>
-        <div class="float-card three">🚀 Building Ideas</div>
-    </div>
-
-</div>
 </section>
 
-<!-- FIELDS -->
-<section class="section" id="fields">
-<div class="container">
-
-    <div class="section-heading">
-        <span class="section-label">WHAT I LOVE</span>
-        <h2>حوزه‌های علاقه‌مندی من</h2>
-        <p>فناوری برای من فرصتی برای یادگیری، تجربه و ساختن چیزهای تازه است.</p>
-        <div class="divider"></div>
-    </div>
-
-    <div class="features">
-
-        <div class="feature">
-            <div class="feature-icon">💻</div>
-            <h3>برنامه‌نویسی</h3>
-            <p>یادگیری زبان‌های برنامه‌نویسی و ساخت ابزارها و نرم‌افزارهای کاربردی.</p>
-        </div>
-
-        <div class="feature">
-            <div class="feature-icon">🤖</div>
-            <h3>ربات‌های هوشمند</h3>
-            <p>طراحی و توسعه ربات‌ها با امکانات کاربردی و تجربه کاربری مناسب.</p>
-        </div>
-
-        <div class="feature">
-            <div class="feature-icon">🧠</div>
-            <h3>هوش مصنوعی</h3>
-            <p>آشنایی و تجربه ساخت ابزارهای هوشمند و بررسی کاربردهای هوش مصنوعی.</p>
-        </div>
-
-        <div class="feature">
-            <div class="feature-icon">🌐</div>
-            <h3>طراحی وب</h3>
-            <p>ساخت وب‌سایت‌های مدرن، واکنش‌گرا و دارای رابط کاربری جذاب.</p>
-        </div>
-
-        <div class="feature">
-            <div class="feature-icon">🧩</div>
-            <h3>توسعه ابزارها</h3>
-            <p>ساخت کتابخانه‌ها و ابزارهایی برای ساده‌تر کردن فرایند توسعه نرم‌افزار.</p>
-        </div>
-
-        <div class="feature">
-            <div class="feature-icon">🔐</div>
-            <h3>امنیت دیجیتال</h3>
-            <p>علاقه‌مند به یادگیری اصول امنیت، حریم خصوصی و توسعه نرم‌افزار امن.</p>
-        </div>
-
-    </div>
+<div class="stats">
+    <div class="stat"><strong>Python</strong><span>زبان برنامه‌نویسی</span></div>
+    <div class="stat"><strong>0.1.2</strong><span>نسخه کتابخانه</span></div>
+    <div class="stat"><strong>Simple</strong><span>رابط برنامه‌نویسی</span></div>
 </div>
+
+<section class="section" id="install">
+    <div class="section-head">
+        <div class="section-icon">📦</div>
+        <h2>نصب کتابخانه</h2>
+    </div>
+    <p class="section-desc">برای نصب RubiX دستور زیر را در ترمینال اجرا کنید.</p>
+
+    <div class="codebox">
+        <div class="code-head"><span>Terminal</span><button class="copy">کپی کد</button></div>
+        <pre><code>python -m pip install rubix</code></pre>
+    </div>
+
+    <div class="codebox">
+        <div class="code-head"><span>Terminal - بروزرسانی</span><button class="copy">کپی کد</button></div>
+        <pre><code>python -m pip install --upgrade rubix</code></pre>
+    </div>
 </section>
 
-<!-- PROJECTS -->
-<section class="section" id="projects" style="background:#0b1222">
-<div class="container">
-
-    <div class="section-heading">
-        <span class="section-label">MY PROJECTS</span>
-        <h2>پروژه‌های من</h2>
-        <p>بخشی از ایده‌ها و پروژه‌هایی که روی آن‌ها کار کرده‌ام.</p>
-        <div class="divider"></div>
+<section class="section" id="start">
+    <div class="section-head">
+        <div class="section-icon">🚀</div>
+        <h2>ساخت اولین ربات</h2>
     </div>
+    <p class="section-desc">کتابخانه را وارد کنید، توکن ربات را قرار دهید و ربات را اجرا کنید.</p>
 
-    <div class="projects">
+    <div class="codebox">
+        <div class="code-head"><span>main.py</span><button class="copy">کپی کد</button></div>
+        <pre><code>from rubix import Bot
 
-        <article class="project">
-            <div class="project-cover cover-blue">⚙️</div>
-            <div class="project-body">
-                <span class="project-type">PYTHON LIBRARY</span>
-                <h3>RubiX Bot</h3>
-                <p>
-                    یک کتابخانه پایتون با هدف ساده‌تر کردن ساخت ربات‌های
-                    روبیکا و فراهم کردن ابزارهای کاربردی برای توسعه‌دهندگان.
-                </p>
-                <a class="project-link" href="https://rubika.ir/rubix_info" target="_blank">مشاهده کانال پروژه ↗</a>
-            </div>
-        </article>
+bot = Bot("YOUR_BOT_TOKEN")
 
-        <article class="project">
-            <div class="project-cover cover-purple">🤖</div>
-            <div class="project-body">
-                <span class="project-type">BOT DEVELOPMENT</span>
-                <h3>Nishi Bot</h3>
-                <p>
-                    مجموعه‌ای از ایده‌ها و قابلیت‌ها برای ساخت ربات‌های
-                    روبیکا، مدیریت گروه و ابزارهای کاربردی.
-                </p>
-                <a class="project-link" href="https://rubika.ir/Nishi_Bot" target="_blank">مشاهده پروژه ↗</a>
-            </div>
-        </article>
+@bot.command("start")
+def start(message):
+    message.reply("سلام! به ربات من خوش آمدی 🌟")
 
-        <article class="project">
-            <div class="project-cover cover-cyan">🌐</div>
-            <div class="project-body">
-                <span class="project-type">WEB DEVELOPMENT</span>
-                <h3>پروژه‌های تحت وب</h3>
-                <p>
-                    طراحی و توسعه صفحات وب، رابط‌های کاربری مدرن
-                    و تجربه‌های دیجیتال با HTML، CSS و JavaScript.
-                </p>
-                <a class="project-link" href="#contact">درباره پروژه‌ها ↗</a>
-            </div>
-        </article>
-
-        <article class="project">
-            <div class="project-cover cover-dark">🎮</div>
-            <div class="project-body">
-                <span class="project-type">CREATIVE PROJECTS</span>
-                <h3>پروژه‌های خلاقانه</h3>
-                <p>
-                    تجربه ساخت بازی‌ها، ابزارهای سرگرمی و ایده‌های
-                    نرم‌افزاری با تمرکز بر خلاقیت و یادگیری.
-                </p>
-                <a class="project-link" href="#contact">مشاهده بیشتر ↗</a>
-            </div>
-        </article>
-
+bot.run()</code></pre>
     </div>
-</div>
 </section>
 
-<!-- ABOUT -->
-<section class="section" id="about">
-<div class="container">
-
-    <div class="section-heading">
-        <span class="section-label">ABOUT ME</span>
-        <h2>درباره رضا عدالت‌محب</h2>
-        <p>مسیر یادگیری، خلاقیت و علاقه به دنیای فناوری.</p>
-        <div class="divider"></div>
+<section class="section" id="handlers">
+    <div class="section-head">
+        <div class="section-icon">⚡</div>
+        <h2>مدیریت پیام‌ها</h2>
     </div>
+    <p class="section-desc">با استفاده از هندلرها، پیام‌های دریافتی را مدیریت کنید.</p>
 
-    <div class="about-wrap">
+    <div class="codebox">
+        <div class="code-head"><span>Python</span><button class="copy">کپی کد</button></div>
+        <pre><code>from rubix import Bot
 
-        <div class="about-box">
-            <div class="about-letter">R</div>
-            <div class="about-badge">REZA ADELAT-MOHAB</div>
-        </div>
+bot = Bot("YOUR_BOT_TOKEN")
 
-        <div class="about-content">
-            <h3>خالق ایده‌ها، عاشق فناوری</h3>
+@bot.on_message()
+def messages(message):
+    message.reply("پیام شما دریافت شد!")
 
-            <p>
-                من رضا عدالت‌محب هستم، متولد سال ۱۳۹۲.
-                از دنیای فناوری و کامپیوتر لذت می‌برم و به یادگیری
-                برنامه‌نویسی، ساخت ربات‌ها و توسعه پروژه‌های دیجیتال علاقه دارم.
-            </p>
-
-            <p>
-                هدف من این است که با یادگیری مداوم، تجربه کردن ایده‌های تازه
-                و ساخت پروژه‌های کاربردی، قدم‌به‌قدم پیشرفت کنم.
-                برای من هر پروژه فرصتی تازه برای یادگیری و خلاقیت است.
-            </p>
-
-            <div class="about-points">
-                <div class="about-point"><span>✦</span> یادگیری مداوم</div>
-                <div class="about-point"><span>✦</span> خلاقیت و ایده‌پردازی</div>
-                <div class="about-point"><span>✦</span> توسعه نرم‌افزار</div>
-                <div class="about-point"><span>✦</span> ساخت پروژه‌های جدید</div>
-            </div>
-        </div>
-
+bot.run()</code></pre>
     </div>
-</div>
 </section>
 
-<!-- JOURNEY -->
-<section class="section" id="journey" style="background:#0b1222">
-<div class="container">
-
-    <div class="section-heading">
-        <span class="section-label">MY JOURNEY</span>
-        <h2>مسیر من در دنیای فناوری</h2>
-        <p>هر قدم کوچک، بخشی از یک مسیر بزرگ‌تر است.</p>
-        <div class="divider"></div>
+<section class="section" id="commands">
+    <div class="section-head">
+        <div class="section-icon">⌨️</div>
+        <h2>ساخت دستور</h2>
     </div>
+    <p class="section-desc">برای هر دستور می‌توانید یک تابع جداگانه تعریف کنید.</p>
 
-    <div class="timeline">
+    <div class="codebox">
+        <div class="code-head"><span>Python</span><button class="copy">کپی کد</button></div>
+        <pre><code>@bot.command("help")
+def help_command(message):
+    message.reply(
+        "📚 راهنمای ربات\n\n/start - شروع\n/help - راهنما"
+    )
 
-        <div class="timeline-item">
-            <h3>شروع علاقه به فناوری</h3>
-            <p>آشنایی با دنیای کامپیوتر و شکل‌گیری علاقه به ساختن و تجربه کردن.</p>
-        </div>
-
-        <div class="timeline-item">
-            <h3>شروع برنامه‌نویسی</h3>
-            <p>یادگیری مفاهیم اولیه برنامه‌نویسی و ساخت پروژه‌های کوچک.</p>
-        </div>
-
-        <div class="timeline-item">
-            <h3>ساخت پروژه‌های شخصی</h3>
-            <p>تجربه توسعه ربات‌ها، وب‌سایت‌ها و ابزارهای نرم‌افزاری.</p>
-        </div>
-
-        <div class="timeline-item">
-            <h3>مسیر پیش رو</h3>
-            <p>یادگیری بیشتر، توسعه پروژه‌های بهتر و تبدیل ایده‌های جدید به واقعیت.</p>
-        </div>
-
+@bot.command("about")
+def about(message):
+    message.reply("ساخته شده با کتابخانه RubiX 💙")</code></pre>
     </div>
-</div>
 </section>
 
-<!-- CONTACT -->
+<section class="section" id="buttons">
+    <div class="section-head">
+        <div class="section-icon">🔘</div>
+        <h2>ساخت دکمه</h2>
+    </div>
+    <p class="section-desc">با شناسه اختصاصی، برای هر دکمه پاسخ جداگانه تعریف کنید.</p>
+
+    <div class="codebox">
+        <div class="code-head"><span>Python</span><button class="copy">کپی کد</button></div>
+        <pre><code>@bot.command("start")
+def start(message):
+    message.reply(
+        "یکی از گزینه‌ها را انتخاب کنید:",
+        keyboard=[
+            [
+                {"text": "🛍 خرید", "id": "buy"},
+                {"text": "👤 حساب", "id": "profile"}
+            ],
+            [
+                {"text": "📚 راهنما", "id": "help"}
+            ]
+        ]
+    )
+
+@bot.button("buy")
+def buy(message):
+    message.reply("بخش خرید 🛍")
+
+@bot.button("profile")
+def profile(message):
+    message.reply("حساب کاربری 👤")
+
+@bot.button("help")
+def help_button(message):
+    message.reply("راهنمای ربات 📚")</code></pre>
+    </div>
+</section>
+
+<section class="section" id="reply">
+    <div class="section-head">
+        <div class="section-icon">↩️</div>
+        <h2>پاسخ به پیام</h2>
+    </div>
+    <p class="section-desc">با متد reply به پیام دریافتی پاسخ دهید.</p>
+
+    <div class="codebox">
+        <div class="code-head"><span>Python</span><button class="copy">کپی کد</button></div>
+        <pre><code>@bot.on_message()
+def handler(message):
+    message.reply("این پیام در پاسخ به پیام شما ارسال شد.")</code></pre>
+    </div>
+</section>
+
+<section class="section" id="send">
+    <div class="section-head">
+        <div class="section-icon">📨</div>
+        <h2>ارسال پیام</h2>
+    </div>
+    <p class="section-desc">با send_message پیام جدیدی در گفت‌وگو ارسال کنید.</p>
+
+    <div class="codebox">
+        <div class="code-head"><span>Python</span><button class="copy">کپی کد</button></div>
+        <pre><code>bot.send_message(
+    chat_id="CHAT_ID",
+    text="سلام از RubiX!"
+)</code></pre>
+    </div>
+</section>
+
+<section class="section" id="edit">
+    <div class="section-head">
+        <div class="section-icon">✏️</div>
+        <h2>ویرایش پیام</h2>
+    </div>
+    <p class="section-desc">متن پیام ارسال‌شده را با شناسه پیام ویرایش کنید.</p>
+
+    <div class="codebox">
+        <div class="code-head"><span>Python</span><button class="copy">کپی کد</button></div>
+        <pre><code>message.edit("متن جدید پیام")</code></pre>
+    </div>
+</section>
+
+<section class="section" id="delete">
+    <div class="section-head">
+        <div class="section-icon">🗑️</div>
+        <h2>حذف پیام</h2>
+    </div>
+    <p class="section-desc">برای حذف پیام دریافتی از متد delete استفاده کنید.</p>
+
+    <div class="codebox">
+        <div class="code-head"><span>Python</span><button class="copy">کپی کد</button></div>
+        <pre><code>message.delete()</code></pre>
+    </div>
+</section>
+
+<section class="section" id="format">
+    <div class="section-head">
+        <div class="section-icon">🎨</div>
+        <h2>قالب‌بندی متن</h2>
+    </div>
+    <p class="section-desc">برای قالب‌بندی متن از نشانه‌های زیر استفاده کنید.</p>
+
+    <div style="overflow-x:auto">
+    <table class="method-table">
+        <thead><tr><th>نوع قالب</th><th>نشانه</th><th>نمونه</th></tr></thead>
+        <tbody>
+            <tr><td>ضخیم</td><td><code>** **</code></td><td><code>**سلام**</code></td></tr>
+            <tr><td>ایتالیک</td><td><code>__ __</code></td><td><code>__سلام__</code></td></tr>
+            <tr><td>خط‌خورده</td><td><code>~~ ~~</code></td><td><code>~~سلام~~</code></td></tr>
+            <tr><td>زیرخط</td><td><code>-- --</code></td><td><code>--سلام--</code></td></tr>
+            <tr><td>مخفی</td><td><code>|| ||</code></td><td><code>||سلام||</code></td></tr>
+            <tr><td>تک‌فاصله</td><td><code>` `</code></td><td><code>`code`</code></td></tr>
+            <tr><td>نقل‌قول</td><td><code>$ $</code></td><td><code>$متن نقل‌قول$</code></td></tr>
+            <tr><td>لینک</td><td><code>[متن](آدرس)</code></td><td><code>[سایت](https://example.com)</code></td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <div class="codebox">
+        <div class="code-head"><span>Python</span><button class="copy">کپی کد</button></div>
+        <pre><code>message.reply(
+    "**متن ضخیم**\n"
+    "__متن ایتالیک__\n"
+    "~~متن خط‌خورده~~\n"
+    "--متن زیرخط--\n"
+    "||متن مخفی||"
+)</code></pre>
+    </div>
+</section>
+
+<section class="section" id="userinfo">
+    <div class="section-head">
+        <div class="section-icon">👤</div>
+        <h2>اطلاعات پیام و کاربر</h2>
+    </div>
+    <p class="section-desc">اطلاعات پیام دریافتی را از شیء message دریافت کنید.</p>
+
+    <div class="codebox">
+        <div class="code-head"><span>Python</span><button class="copy">کپی کد</button></div>
+        <pre><code>@bot.command("id")
+def get_id(message):
+    message.reply(
+        f"شناسه کاربر: {message.sender_id}\n"
+        f"شناسه گفتگو: {message.chat_id}\n"
+        f"شناسه پیام: {message.message_id}"
+    )</code></pre>
+    </div>
+</section>
+
+<section class="section" id="examples">
+    <div class="section-head">
+        <div class="section-icon">💡</div>
+        <h2>نمونه پروژه</h2>
+    </div>
+    <p class="section-desc">یک ربات ساده با چند دستور کاربردی.</p>
+
+    <div class="codebox">
+        <div class="code-head"><span>main.py</span><button class="copy">کپی کد</button></div>
+        <pre><code>from rubix import Bot
+
+bot = Bot("YOUR_BOT_TOKEN")
+
+@bot.command("start")
+def start(message):
+    message.reply(
+        "سلام 👋\nبه ربات خوش آمدی!\n\n"
+        "/help - راهنما\n"
+        "/id - شناسه من"
+    )
+
+@bot.command("help")
+def help_command(message):
+    message.reply("📚 راهنمای ربات\n/start\n/help\n/id")
+
+@bot.command("id")
+def user_id(message):
+    message.reply(f"شناسه شما: {message.sender_id}")
+
+@bot.on_message()
+def other_messages(message):
+    if message.text.lower() == "سلام":
+        message.reply("سلام! حالت چطوره؟ 🌹")
+
+bot.run()</code></pre>
+    </div>
+</section>
+
+<section class="section" id="api">
+    <div class="section-head">
+        <div class="section-icon">📖</div>
+        <h2>مرجع متدها</h2>
+    </div>
+    <p class="section-desc">متدهای پرکاربرد RubiX</p>
+
+    <div style="overflow-x:auto">
+    <table class="method-table">
+        <thead><tr><th>متد</th><th>توضیحات</th></tr></thead>
+        <tbody>
+            <tr><td><code>Bot(token)</code></td><td>ساخت ربات</td></tr>
+            <tr><td><code>bot.run()</code></td><td>اجرای ربات</td></tr>
+            <tr><td><code>bot.stop()</code></td><td>توقف ربات</td></tr>
+            <tr><td><code>bot.command()</code></td><td>تعریف دستور</td></tr>
+            <tr><td><code>bot.on_message()</code></td><td>دریافت پیام</td></tr>
+            <tr><td><code>bot.button()</code></td><td>مدیریت شناسه دکمه</td></tr>
+            <tr><td><code>message.reply()</code></td><td>پاسخ به پیام</td></tr>
+            <tr><td><code>message.answer()</code></td><td>ارسال پیام در گفتگو</td></tr>
+            <tr><td><code>message.edit()</code></td><td>ویرایش پیام</td></tr>
+            <tr><td><code>message.delete()</code></td><td>حذف پیام</td></tr>
+            <tr><td><code>bot.send_message()</code></td><td>ارسال پیام</td></tr>
+            <tr><td><code>bot.edit_message()</code></td><td>ویرایش پیام با شناسه</td></tr>
+            <tr><td><code>bot.delete_message()</code></td><td>حذف پیام با شناسه</td></tr>
+        </tbody>
+    </table>
+    </div>
+</section>
+
+<!-- ارتباط با ما -->
 <section class="section" id="contact">
-<div class="container">
+    <div class="section-head">
+        <div class="section-icon">💬</div>
+        <h2>در ارتباط باشیم</h2>
+    </div>
 
-    <div class="contact">
-        <span class="section-label">LET'S CONNECT</span>
-        <h2>در ارتباط باشیم!</h2>
+    <p class="section-desc">
+        برای دریافت اخبار، آموزش‌ها و آخرین بروزرسانی‌های RubiX همراه ما باشید.
+    </p>
+
+    <div class="contact-card">
+        <div class="contact-icon">✦</div>
+        <h3>به خانواده RubiX بپیوندید!</h3>
         <p>
-            برای دنبال کردن پروژه‌ها، اطلاع از بروزرسانی‌ها
-            و آشنایی بیشتر با فعالیت‌هایم می‌توانید کانال پروژه RubiX را ببینید.
+            در کانال رسمی RubiX عضو شوید تا از آخرین تغییرات،
+            نسخه‌های جدید کتابخانه، آموزش‌ها و اطلاعیه‌ها باخبر شوید.
         </p>
 
-        <div class="contact-actions">
-            <a class="btn btn-primary" href="https://rubika.ir/rubix_info" target="_blank">
-                کانال روبیکا ↗
-            </a>
-            <a class="btn btn-outline" href="#home">
-                بازگشت به بالا ↑
-            </a>
-        </div>
+        <a
+            class="contact-btn"
+            href="https://rubika.ir/rubix_info"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            عضویت در کانال روبیکا
+            <span>↗</span>
+        </a>
 
-        <div class="contact-note">
-            رضا عدالت‌محب | دنیای ایده‌ها و فناوری
-        </div>
+        <div class="contact-username">@rubix_info</div>
     </div>
-
-</div>
 </section>
 
-</main>
-
-<footer>
-<div class="container footer-content">
-    <div><strong>REZA DIGITAL WORLD</strong> — وب‌سایت شخصی رضا عدالت‌محب</div>
-    <div>ساخته‌شده با علاقه به دنیای فناوری © 2026</div>
-</div>
+<footer class="footer">
+    <div><strong>RubiX</strong> — کتابخانه ساخت ربات روبیکا با پایتون</div>
+    <div>© 2026 RubiX Documentation</div>
 </footer>
 
-<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+</main>
+</div>
 
 <script>
 function toggleMenu(){
-    document.getElementById('navLinks').classList.toggle('open');
+    document.getElementById('sidebar').classList.toggle('open');
 }
 
-document.querySelectorAll('.nav-links a').forEach(link=>{
-    link.addEventListener('click',()=>{
-        document.getElementById('navLinks').classList.remove('open');
+// کپی کدها
+document.querySelectorAll('.copy').forEach(button=>{
+    button.addEventListener('click',async()=>{
+        const code=button.closest('.codebox').querySelector('pre').innerText;
+
+        try{
+            await navigator.clipboard.writeText(code);
+            button.innerText='کپی شد ✓';
+        }catch(e){
+            const textarea=document.createElement('textarea');
+            textarea.value=code;
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try{
+                document.execCommand('copy');
+                button.innerText='کپی شد ✓';
+            }catch(error){
+                button.innerText='کپی ناموفق';
+            }
+
+            textarea.remove();
+        }
+
+        setTimeout(()=>button.innerText='کپی کد',1600);
     });
 });
 
-const backTop=document.getElementById('backTop');
+// جستجو در مستندات
+const searchInput=document.getElementById('searchInput');
+const sections=[...document.querySelectorAll('.content .section')];
+const hero=document.querySelector('.hero');
+const stats=document.querySelector('.stats');
+const navLinks=[...document.querySelectorAll('.nav-link')];
 
-window.addEventListener('scroll',()=>{
-    backTop.classList.toggle('show',window.scrollY>400);
+const empty=document.createElement('div');
+empty.className='empty';
+empty.innerText='نتیجه‌ای پیدا نشد.';
+document.querySelector('.content').appendChild(empty);
+
+searchInput.addEventListener('input',()=>{
+    const query=searchInput.value.trim().toLowerCase();
+    let found=0;
+
+    sections.forEach(section=>{
+        const match=section.innerText.toLowerCase().includes(query);
+        section.style.display=match?'':'none';
+        if(match)found++;
+    });
+
+    hero.style.display=query?'none':'';
+    stats.style.display=query?'none':'grid';
+    empty.style.display=query && found===0?'block':'none';
 });
 
-// بستن منوی موبایل با کلیک بیرون
+// فعال کردن لینک‌های سایدبار
+navLinks.forEach(link=>{
+    link.addEventListener('click',()=>{
+        navLinks.forEach(item=>item.classList.remove('active'));
+        link.classList.add('active');
+        document.getElementById('sidebar').classList.remove('open');
+    });
+});
+
+// بستن منو بعد از کلیک بیرون
 document.addEventListener('click',event=>{
-    const nav=document.getElementById('navLinks');
+    const sidebar=document.getElementById('sidebar');
     const menu=document.querySelector('.menu-btn');
 
-    if(!nav.contains(event.target) && !menu.contains(event.target)){
-        nav.classList.remove('open');
+    if(
+        sidebar.classList.contains('open') &&
+        !sidebar.contains(event.target) &&
+        !menu.contains(event.target)
+    ){
+        sidebar.classList.remove('open');
     }
 });
 </script>
